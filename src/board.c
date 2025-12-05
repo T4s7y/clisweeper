@@ -2,19 +2,11 @@
 #include <stdio.h>
 #include <stdbool.h>
 
-#include "../include/board.h"
-
-// Turns double index to single index
-static int single_index(int x, int y, int max) {
-  return x + y*max;
-}
+#include "board.h"
 
 // Turns single index to double index
 static Position double_index(int n, int max) {
-  Position pos;
-  pos.x = n % max;
-  pos.y = n/max;
-  return pos;
+  return (Position){.x = n%max, .y = n/max};
 }
 
 static void shuffle (int* array, int size) {
@@ -61,8 +53,7 @@ Board board_create(int width, int height, int mines) {
   for (int i = 0; i < width; i++) {
     for (int j = 0; j < height; j++) {
       board.tiles[i][j].type = TILE;
-      board.tiles[i][j].pos.x = i;
-      board.tiles[i][j].pos.y = j;
+      board.tiles[i][j].pos = (Position){.x=i, .y=j};
       board.tiles[i][j].value = 0;
       board.tiles[i][j].flag = false;
       board.tiles[i][j].cleared = false;
@@ -71,11 +62,8 @@ Board board_create(int width, int height, int mines) {
   board.width = width;
   board.height = height;
   board.mines = mines;
-  Position pos;
   //we initialize first_pos with a random value in case the user doesn't set an acutal first position by clearing a mine 
-  pos.x=(rand()%board.width)+1;
-  pos.y=(rand()%board.height)+1;
-  board.first_pos=pos;
+  board.first_pos=(Position){.x = rand()%board.width+1, .y = rand()%board.height+1};
   board.cleared_tiles = malloc(sizeof(int));
   *board.cleared_tiles = 0;
   board.lost = malloc(sizeof(bool));

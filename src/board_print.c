@@ -1,8 +1,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#include "../include/board.h"
-#include "../include/board_print.h"
+#include "board.h"
+#include "board_print.h"
 
 static void print_line(char middle,char edge, int lenght){
   printf("   ");

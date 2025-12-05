@@ -4,9 +4,9 @@
 #include <string.h>
 #include <time.h>
 
-#include "../include/board.h"
-#include "../include/board_print.h"
-#include "../include/commands.h"
+#include "board.h"
+#include "board_print.h"
+#include "commands.h"
 
 #define MAX_WIDTH 100
 #define MAX_HEIGHT 100

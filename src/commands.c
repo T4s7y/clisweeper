@@ -1,8 +1,8 @@
 #include <stdlib.h>
 #include <stdio.h>
 
-#include "../include/board.h"
-#include "../include/commands.h"
+#include "board.h"
+#include "commands.h"
 
 bool check_command(Board board, char command, Position pos) {
   return ((command == 'c' || command == 'C' || command == 'f' || command == 'F' || command == 'u' || command == 'U')
